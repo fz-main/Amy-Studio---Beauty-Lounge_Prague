@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amy Studio — Beauty & Lounge (Prague)</title>
+    <meta name="description" content="Amy Studio — Premium Nail Architecture & Facial Aesthetics Lounge in Prague (Vinohrady)." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      html {
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        background: #06060a;
+        color: #f6f1ee;
+      }
+      body {
+        overflow-x: hidden;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+      }
+      :root {
+        --rose: #ffb6c1;
+        --pearl: #fff5ee;
+      }
+      /* subtle noise */
+      .noise::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+        mix-blend-mode: soft-light;
+        opacity: 0.35;
+      }
+      .glass {
+        background: linear-gradient(135deg, rgba(255, 245, 238, 0.09), rgba(255, 182, 193, 0.04));
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 245, 238, 0.16);
+      }
+      .hairline {
+        border: 1px solid rgba(255, 245, 238, 0.12);
+      }
+      .section {
+        position: relative;
+        z-index: 2;
+      }
+      .tilt {
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      .tilt .tilt-inner {
+        transform: translateZ(28px);
+      }
+      .blur-reveal {
+        filter: blur(10px);
+        opacity: 0.22;
+        transform: translateY(10px);
+      }
+      .map-invert {
+        filter: invert(1) hue-rotate(180deg) contrast(1.08) saturate(1.05);
+        border-radius: 22px;
+      }
+      canvas {
+        display: block;
+      }
+      /* Ensure fixed canvas is behind content */
+      #canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+      }
+    </style>
+
+    <!-- STRICT CDN LINKS (as requested) -->
+    <script src="https://cloudflare.com"></script>
+    <script src="https://cloudflare.com"></script>
+    <script src="https://cloudflare.com"></script>
+    <script src="https://tailwindcss.com"></script>
+
+    <!-- Actual libraries for stable execution -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script data-arena-recording="true">(function(){
+"use strict";
+var SK="__arena_rec",RRWEB_CDN="https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js";
+var MAX_RECORDING_MS=600000,MAX_RRWEB_EVENTS=30000,MAX_INTERACTIONS=5000,MAX_CURSOR_POINTS=10000,recStopped=false;
+var stored=null;try{var raw=sessionStorage.getItem(SK);if(raw)stored=JSON.parse(raw);}catch(ex){}
+var meta=stored?stored.m||null:null,rrwebEvents=stored?stored.r||[]:[],rrwebStarted=false,startTime=stored?stored.st||Date.now():Date.now();
+var interactions=stored?stored.i||[]:[],cursorPath=stored?stored.c||[]:[],lastCursorSample=0,lastScrollSample=0;
+var pageHeight=document.documentElement.scrollHeight;
+var viewport={width:window.innerWidth,height:window.innerHeight};
+function isCapped(){if(recStopped)return true;if(Date.now()-startTime>=MAX_RECORDING_MS){recStopped=true;return true;}return false;}
+function persist(){try{var d=JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime});sessionStorage.setItem(SK,d);}catch(ex){rrwebEvents=rrwebEvents.slice(Math.floor(rrwebEvents.length/2));try{sessionStorage.setItem(SK,JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime}));}catch(ex2){}}}
+setInterval(persist,5000);
+window.addEventListener("resize",function(){viewport={width:window.innerWidth,height:window.innerHeight};pageHeight=document.documentElement.scrollHeight;});
+document.addEventListener("click",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var el=e.target;var tag=el.tagName?el.tagName.toLowerCase():"";var text=(el.textContent||"").trim().substring(0,80);var classes=el.className&&typeof el.className==="string"?el.className.substring(0,120):"";interactions.push({type:"click",t:Date.now()-startTime,x:Math.round(e.clientX),y:Math.round(e.clientY),element:{tag:tag,text:text,classes:classes}});},true);
+window.addEventListener("scroll",function(){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var now=Date.now();if(now-lastScrollSample<200)return;lastScrollSample=now;var scrollY=Math.round(window.scrollY||window.pageYOffset||0);var depthPct=pageHeight>viewport.height?Math.min(100,Math.round(((scrollY+viewport.height)/pageHeight)*100)):100;interactions.push({type:"scroll",t:now-startTime,y:scrollY,depth_pct:depthPct});},{passive:true});
+document.addEventListener("mousemove",function(e){if(isCapped()||cursorPath.length>=MAX_CURSOR_POINTS)return;var now=Date.now();if(now-lastCursorSample<250)return;lastCursorSample=now;cursorPath.push([Math.round(e.clientX),Math.round(e.clientY),now-startTime]);},{passive:true});
+document.addEventListener("keydown",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;interactions.push({type:"keydown",t:Date.now()-startTime,key:e.key});},true);
+function buildAnalytics(){if(!meta)return null;var ph=document.documentElement.scrollHeight;var maxScroll=0,clickElements={},firstClick=null,firstScroll=null,totalDistance=0;for(var i=0;i<interactions.length;i++){var ev=interactions[i];if(ev.type==="scroll"){if(ev.depth_pct>maxScroll)maxScroll=ev.depth_pct;if(!firstScroll)firstScroll=ev.t;}if(ev.type==="click"){if(!firstClick)firstClick=ev.t;var key=ev.element.tag+":"+ev.element.text.substring(0,30);clickElements[key]=true;}}for(var j=1;j<cursorPath.length;j++){var dx=cursorPath[j][0]-cursorPath[j-1][0];var dy=cursorPath[j][1]-cursorPath[j-1][1];totalDistance+=Math.sqrt(dx*dx+dy*dy);}var duration=Date.now()-startTime;var clickHeatmap=[];for(var k=0;k<interactions.length;k++){if(interactions[k].type==="click")clickHeatmap.push([interactions[k].x,interactions[k].y]);}return{generation_id:meta.generationId,tournament_id:meta.tournamentId,started_at:new Date(startTime).toISOString(),ended_at:new Date().toISOString(),duration_ms:duration,viewport:viewport,page_height:ph,interactions:interactions,cursor_path:cursorPath,click_heatmap:clickHeatmap,summary:{total_clicks:clickHeatmap.length,total_scrolls:interactions.filter(function(e){return e.type==="scroll";}).length,max_scroll_depth_pct:maxScroll,unique_elements_clicked:Object.keys(clickElements).length,time_to_first_click_ms:firstClick,time_to_first_scroll_ms:firstScroll,cursor_distance_px:Math.round(totalDistance),active_time_ms:duration}};}
+function loadRrweb(){if(rrwebStarted)return;rrwebStarted=true;var s=document.createElement("script");s.src=RRWEB_CDN;s.onload=function(){var rec=(window.rrweb&&window.rrweb.record)||window.rrwebRecord;if(!rec)return;rec({emit:function(event){if(rrwebEvents.length>=MAX_RRWEB_EVENTS||isCapped())return;rrwebEvents.push(event);}});};s.onerror=function(){};document.head.appendChild(s);}
+window.addEventListener("message",function(e){if(!e.data||typeof e.data.type!=="string")return;if(e.data.type==="arena:init"){if(!meta)startTime=Date.now();meta={generationId:e.data.generationId||e.data.modelId,tournamentId:e.data.tournamentId};persist();loadRrweb();if(e.source)e.source.postMessage({type:"arena:init-ack",generationId:meta.generationId},"*");}if(e.data.type==="arena:flush"){var resp={type:"arena:recording-data",generationId:meta?meta.generationId:null,rrwebEvents:rrwebEvents,analytics:buildAnalytics()};try{sessionStorage.removeItem(SK);}catch(ex){}if(e.source)e.source.postMessage(resp,"*");}});
+loadRrweb();
+})();</script>
+  <script data-arena-views="true">(function(){var isTop=false;try{isTop=window.self===window.top;}catch(e){}if(!isTop)return;window.__ARENA_META={generationId:"gpt-5.2",tournamentId:"ff0fc3b2-e9c8-4331-a7a4-72f3c82e6ee1"};var payload={tournamentId:"ff0fc3b2-e9c8-4331-a7a4-72f3c82e6ee1",modelId:"gpt-5.2"};try{var r=document.referrer;if(r){var u=new URL(r);payload.referrerDomain=u.hostname;}}catch(e){}try{var vid=null;try{vid=localStorage.getItem('arena_vid');}catch(e){}if(!vid){vid=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,32);try{localStorage.setItem('arena_vid',vid);}catch(e){}}if(vid)payload.viewerId=vid;}catch(e){}try{fetch("https://www.designarena.ai/api/agon/page-views",{"method":"POST","headers":{"Content-Type":"application/json"},"body":JSON.stringify(payload),"keepalive":true});}catch(e){}})();</script>
+</head>
+
+  <body class="noise">
+    <div id="canvas-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;"></div>
+
+    <!-- Navbar -->
+    <header class="section fixed top-0 left-0 right-0 z-50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+          <a href="#top" class="group flex items-center gap-3 select-none" aria-label="Amy Studio Home">
+            <span
+              class="inline-flex h-10 w-10 items-center justify-center rounded-xl hairline"
+              style="background: radial-gradient(circle at 30% 30%, rgba(255,182,193,.35), rgba(255,245,238,.06));"
+              aria-hidden="true"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2.5c3.8 0 6.9 3.1 6.9 6.9 0 1.4-.4 2.8-1.2 3.9l-1.6 2.4c-.3.5-.8.8-1.4.8H9.3c-.6 0-1.1-.3-1.4-.8l-1.6-2.4c-.8-1.1-1.2-2.5-1.2-3.9C5.1 5.6 8.2 2.5 12 2.5Z"
+                  stroke="rgba(255,245,238,.9)"
+                  stroke-width="1.5"
+                />
+                <path d="M8.2 19.2h7.6" stroke="rgba(255,182,193,.9)" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M9.2 21.2h5.6" stroke="rgba(255,245,238,.8)" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="leading-tight">
+              <div class="text-sm tracking-[0.28em] text-white/70">AMY STUDIO</div>
+              <div class="text-xs tracking-[0.34em] text-white/50">BEAUTY &amp; LOUNGE</div>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:flex items-center gap-2 text-xs text-white/60 tracking-[0.22em]">
+              <span class="inline-block h-2 w-2 rounded-full" style="background: var(--rose); box-shadow: 0 0 22px rgba(255,182,193,.55);"></span>
+              <span>PRAGUE · VINOHRADY</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button data-lang-btn="en" class="lang-btn glass rounded-xl px-3 py-2 text-xs tracking-[0.22em] text-white/70 hover:text-white transition">
+                EN
+              </button>
+              <button data-lang-btn="cz" class="lang-btn glass rounded-xl px-3 py-2 text-xs tracking-[0.22em] text-white/70 hover:text-white transition">
+                CZ
+              </button>
+              <button data-lang-btn="ru" class="lang-btn glass rounded-xl px-3 py-2 text-xs tracking-[0.22em] text-white/70 hover:text-white transition">
+                RU
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="section">
+      <!-- Hero -->
+      <section id="hero" class="min-h-[110vh] pt-28 sm:pt-32">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs tracking-[0.28em] text-white/70">
+                <span class="inline-block h-2 w-2 rounded-full" style="background: var(--pearl);"></span>
+                <span data-i18n="hero_tag">PREMIUM NAIL ARCHITECTURE · FACIAL AESTHETICS</span>
+              </div>
+              <h1 class="mt-6 text-[clamp(2.7rem,6vw,4.6rem)] leading-[0.95] font-semibold">
+                <span data-i18n="hero_title_1">Liquid Nacre</span>
+                <span class="block" data-i18n="hero_title_2">Beauty, engineered.</span>
+              </h1>
+              <p class="mt-6 text-base sm:text-lg text-white/70 max-w-2xl" data-i18n="hero_desc">
+                In the heart of Vinohrady, Amy Studio merges precision nail architecture with advanced facial aesthetics — a calm lounge where
+                technique becomes glow.
+              </p>
+              <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                <a href="#services" class="glass rounded-2xl px-5 py-3 text-sm tracking-[0.24em] text-white/80 hover:text-white transition">
+                  <span data-i18n="cta_services">EXPLORE SERVICES</span>
+                </a>
+                <a href="#visit" class="rounded-2xl px-5 py-3 text-sm tracking-[0.24em] hairline text-white/70 hover:text-white transition">
+                  <span data-i18n="cta_visit">VISIT SLEZSKÁ 844/23</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="glass rounded-3xl p-6 sm:p-7 hairline">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs tracking-[0.26em] text-white/55" data-i18n="hero_card_label">TODAY'S SIGNATURE</div>
+                  <div class="text-xs tracking-[0.26em]" style="color: var(--rose)">45° MATRIX FLOW</div>
+                </div>
+                <div class="mt-5 space-y-3">
+                  <div class="flex items-start justify-between gap-6">
+                    <div>
+                      <div class="text-lg font-medium" data-i18n="hero_card_a_title">Architected Nails</div>
+                      <div class="text-sm text-white/65" data-i18n="hero_card_a_desc">Balance, structure, longevity — sculpted to your hands.</div>
+                    </div>
+                    <div class="text-xs tracking-[0.22em] text-white/50">01</div>
+                  </div>
+                  <div class="h-px bg-white/10"></div>
+                  <div class="flex items-start justify-between gap-6">
+                    <div>
+                      <div class="text-lg font-medium" data-i18n="hero_card_b_title">Facial Aesthetics</div>
+                      <div class="text-sm text-white/65" data-i18n="hero_card_b_desc">Advanced skincare rituals with clinical calm.</div>
+                    </div>
+                    <div class="text-xs tracking-[0.22em] text-white/50">02</div>
+                  </div>
+                  <div class="h-px bg-white/10"></div>
+                  <div class="flex items-start justify-between gap-6">
+                    <div>
+                      <div class="text-lg font-medium" data-i18n="hero_card_c_title">Lounge Atmosphere</div>
+                      <div class="text-sm text-white/65" data-i18n="hero_card_c_desc">Music, light, and texture — your quiet Prague glow.</div>
+                    </div>
+                    <div class="text-xs tracking-[0.22em] text-white/50">03</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-3">
+                <div class="glass rounded-2xl p-4 hairline">
+                  <div class="text-xs tracking-[0.26em] text-white/55" data-i18n="hero_stat_1_label">LOCATION</div>
+                  <div class="mt-2 text-sm text-white/75">Slezská 844/23</div>
+                  <div class="text-xs text-white/55">Vinohrady · Praha</div>
+                </div>
+                <div class="glass rounded-2xl p-4 hairline">
+                  <div class="text-xs tracking-[0.26em] text-white/55" data-i18n="hero_stat_2_label">FOCUS</div>
+                  <div class="mt-2 text-sm text-white/75" data-i18n="hero_stat_2_value">Precision + Calm</div>
+                  <div class="text-xs text-white/55" data-i18n="hero_stat_2_sub">Luxury results, unhurried.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16 sm:mt-24">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-3xl hairline overflow-hidden">
+              <div class="p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                  <div>
+                    <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="scroll_hint_label">SCROLL TO ENTER</div>
+                    <div class="mt-2 text-sm text-white/70" data-i18n="scroll_hint_desc">
+                      Watch the nacre knot breathe — then fracture into a 45° matrix.
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs tracking-[0.28em] text-white/60">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="h-2 w-2 rounded-full" style="background: var(--rose)"></span>
+                      <span data-i18n="scroll_hint_a">DAMPED MOUSE FLOW</span>
+                    </span>
+                    <span class="hidden sm:inline-block h-3 w-px bg-white/15"></span>
+                    <span class="hidden sm:inline-flex items-center gap-2">
+                      <span class="h-2 w-2 rounded-full" style="background: var(--pearl)"></span>
+                      <span data-i18n="scroll_hint_b">CINEMATIC SCRUB</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="h-px bg-white/10"></div>
+              <div class="p-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="glass rounded-2xl p-5 hairline">
+                    <div class="text-xs tracking-[0.28em] text-white/55">01</div>
+                    <div class="mt-2 font-medium" data-i18n="pillar_1_title">Design-led technique</div>
+                    <div class="mt-2 text-sm text-white/65" data-i18n="pillar_1_desc">Every service is treated like architecture: planning, structure, finish.</div>
+                  </div>
+                  <div class="glass rounded-2xl p-5 hairline">
+                    <div class="text-xs tracking-[0.28em] text-white/55">02</div>
+                    <div class="mt-2 font-medium" data-i18n="pillar_2_title">Clinic-grade calm</div>
+                    <div class="mt-2 text-sm text-white/65" data-i18n="pillar_2_desc">Advanced skincare with a lounge mentality — slow, clean, precise.</div>
+                  </div>
+                  <div class="glass rounded-2xl p-5 hairline">
+                    <div class="text-xs tracking-[0.28em] text-white/55">03</div>
+                    <div class="mt-2 font-medium" data-i18n="pillar_3_title">Prague glow</div>
+                    <div class="mt-2 text-sm text-white/65" data-i18n="pillar_3_desc">A refined Vinohrady space made for restoration and style.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Scrollytelling (Pinned bento that flies diagonally) -->
+      <section id="services" class="relative min-h-[170vh] pt-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex items-end justify-between gap-6">
+            <div>
+              <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="services_label">SERVICES</div>
+              <h2 class="mt-3 text-3xl sm:text-4xl font-semibold" data-i18n="services_title">Kinetic Bento Flow</h2>
+            </div>
+            <div class="hidden md:block text-sm text-white/65 max-w-md" data-i18n="services_sub">
+              The lounge shifts into a diagonal data matrix — wireframe knot, rose vectors, and moving service modules.
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <div id="bento-pin" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div id="bento" class="grid grid-cols-1 md:grid-cols-12 gap-4 will-change-transform">
+              <article class="tilt md:col-span-7 glass rounded-3xl hairline p-7 overflow-hidden" data-tilt>
+                <div class="tilt-inner">
+                  <div class="flex items-center justify-between">
+                    <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="svc_1_kicker">BESPOKE</div>
+                    <div class="text-xs tracking-[0.28em]" style="color: var(--rose)">PREMIUM_NAILS</div>
+                  </div>
+                  <h3 class="mt-4 text-2xl font-semibold" data-i18n="svc_1_title">Nail Architecture</h3>
+                  <p class="mt-3 text-sm text-white/70 blur-reveal" data-blur data-i18n="svc_1_desc">
+                    Structured shaping, reinforcement, and high-gloss finishes that last. Designed to complement your hands — not overpower them.
+                    Expect immaculate cuticle work and a mirror-pearl topcoat glow.
+                  </p>
+                  <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs tracking-[0.24em]">
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">BIAB</div>
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">GEL_SCULPT</div>
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">NAIL_ART</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tilt md:col-span-5 glass rounded-3xl hairline p-7 overflow-hidden" data-tilt>
+                <div class="tilt-inner">
+                  <div class="flex items-center justify-between">
+                    <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="svc_2_kicker">ADVANCED</div>
+                    <div class="text-xs tracking-[0.28em]" style="color: var(--rose)">SKIN_FACIALS</div>
+                  </div>
+                  <h3 class="mt-4 text-2xl font-semibold" data-i18n="svc_2_title">Skincare & Facials</h3>
+                  <p class="mt-3 text-sm text-white/70 blur-reveal" data-blur data-i18n="svc_2_desc">
+                    Deep cleansing, barrier support, hydration strategy, and sculpting massage — selected to your skin, season, and goals.
+                    Aesthetic results with a quiet lounge cadence.
+                  </p>
+                  <div class="mt-6 grid grid-cols-2 gap-3 text-xs tracking-[0.24em]">
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">GLOW_FACIAL</div>
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">CALM_REPAIR</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tilt md:col-span-4 glass rounded-3xl hairline p-7 overflow-hidden" data-tilt>
+                <div class="tilt-inner">
+                  <div class="flex items-center justify-between">
+                    <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="svc_3_kicker">LOUNGE</div>
+                    <div class="text-xs tracking-[0.28em]" style="color: var(--rose)">LOUNGE_GLOW</div>
+                  </div>
+                  <h3 class="mt-4 text-2xl font-semibold" data-i18n="svc_3_title">Lash & Brow</h3>
+                  <p class="mt-3 text-sm text-white/70 blur-reveal" data-blur data-i18n="svc_3_desc">
+                    Shape, lift, tint, and frame. Subtle, clean, and tailored — enhancing your natural lines with studio-level precision.
+                  </p>
+                  <div class="mt-6 grid grid-cols-2 gap-3 text-xs tracking-[0.24em]">
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">BROW_SHAPE</div>
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">LASH_LIFT</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tilt md:col-span-8 glass rounded-3xl hairline p-7 overflow-hidden" data-tilt>
+                <div class="tilt-inner">
+                  <div class="flex items-center justify-between">
+                    <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="svc_4_kicker">SIGNATURE</div>
+                    <div class="text-xs tracking-[0.28em]" style="color: var(--rose)">AMY_STUDIO_PRAGUE</div>
+                  </div>
+                  <h3 class="mt-4 text-2xl font-semibold" data-i18n="svc_4_title">Consultation & Ritual</h3>
+                  <p class="mt-3 text-sm text-white/70 blur-reveal" data-blur data-i18n="svc_4_desc">
+                    A streamlined intake that respects your time. We map your ideal finish, set a maintenance rhythm, and design a look that belongs
+                    to you — not trends.
+                  </p>
+                  <div class="mt-6 flex flex-wrap gap-3 text-xs tracking-[0.24em]">
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">DESIGN_MAP</div>
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">CARE_RHYTHM</div>
+                    <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">FINISH_SYSTEM</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Specialists -->
+      <section id="specialists" class="pt-24 pb-6">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="team_label">SPECIALISTS</div>
+              <h2 class="mt-3 text-3xl sm:text-4xl font-semibold" data-i18n="team_title">Calm hands. Sharp technique.</h2>
+            </div>
+            <p class="text-sm text-white/65 max-w-xl" data-i18n="team_sub">
+              The studio runs on repeatable systems: architecture, skin science, and restorative lounge pacing.
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-5 glass rounded-3xl hairline p-7">
+              <div class="flex items-center justify-between">
+                <div class="text-xs tracking-[0.28em] text-white/55">LEAD</div>
+                <div class="text-xs tracking-[0.28em]" style="color: var(--rose)">NAIL_SYSTEMS</div>
+              </div>
+              <div class="mt-4 text-2xl font-semibold">Amy</div>
+              <div class="mt-2 text-sm text-white/70" data-i18n="profile_amy_role">Nail Architect · Finish Engineer</div>
+              <p class="mt-4 text-sm text-white/65" data-i18n="profile_amy_desc">
+                Amy focuses on balance: apex placement, refined structure, and a high-gloss finish that reads as luxury in daylight and nightlife.
+                Her philosophy is simple — build nails like design objects, then make them feel effortless.
+              </p>
+              <div class="mt-6 grid grid-cols-2 gap-3 text-xs tracking-[0.24em]">
+                <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">STRUCTURE</div>
+                <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">LONGEVITY</div>
+                <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">MICRO_DETAIL</div>
+                <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">GLOSS</div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="glass rounded-3xl hairline p-7">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs tracking-[0.28em] text-white/55">SKIN</div>
+                  <div class="text-xs tracking-[0.28em]" style="color: var(--rose)">AESTHETICS</div>
+                </div>
+                <div class="mt-4 text-xl font-semibold">Elena</div>
+                <div class="mt-2 text-sm text-white/70" data-i18n="profile_elena_role">Facial Specialist · Barrier & Glow</div>
+                <p class="mt-4 text-sm text-white/65" data-i18n="profile_elena_desc">
+                  Elena designs facials like a calm protocol: cleanse, refine, strengthen, and illuminate. She adapts every step to sensitivity,
+                  hydration needs, and seasonal city stress.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3 text-xs tracking-[0.24em]">
+                  <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">CALM_REPAIR</div>
+                  <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">SCULPT</div>
+                  <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">LUMEN_GLOW</div>
+                </div>
+              </div>
+              <div class="glass rounded-3xl hairline p-7">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs tracking-[0.28em] text-white/55">BROW</div>
+                  <div class="text-xs tracking-[0.28em]" style="color: var(--rose)">LOUNGE</div>
+                </div>
+                <div class="mt-4 text-xl font-semibold">Katerina</div>
+                <div class="mt-2 text-sm text-white/70" data-i18n="profile_kat_role">Lash & Brow · Line & Frame</div>
+                <p class="mt-4 text-sm text-white/65" data-i18n="profile_kat_desc">
+                  Katerina focuses on clean geometry: gentle lifts, modern shaping, and subtle tint harmony so your face reads composed without heavy
+                  makeup.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3 text-xs tracking-[0.24em]">
+                  <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">BROW_MAP</div>
+                  <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">LASH_LIFT</div>
+                  <div class="glass rounded-2xl hairline px-4 py-3 text-white/70">TINT_TONE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit / Map -->
+      <section id="visit" class="pt-20 pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5">
+              <div class="glass rounded-3xl hairline p-7">
+                <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="visit_label">VISIT</div>
+                <h2 class="mt-3 text-3xl font-semibold" data-i18n="visit_title">Slezská 844/23</h2>
+                <p class="mt-4 text-sm text-white/65" data-i18n="visit_desc">
+                  A dark, calm lounge in Vinohrady — designed for high-precision beauty. Arrive a few minutes early to settle, choose your finish,
+                  and let the city drop away.
+                </p>
+                <div class="mt-6 space-y-3 text-sm text-white/70">
+                  <div class="flex items-start justify-between gap-6">
+                    <div class="text-white/55" data-i18n="visit_addr">Address</div>
+                    <div class="text-right">Slezská 844/23<br />120 00 Praha 2</div>
+                  </div>
+                  <div class="h-px bg-white/10"></div>
+                  <div class="flex items-start justify-between gap-6">
+                    <div class="text-white/55" data-i18n="visit_vibe">Vibe</div>
+                    <div class="text-right" data-i18n="visit_vibe_val">Lux, quiet, clinical-clean.</div>
+                  </div>
+                  <div class="h-px bg-white/10"></div>
+                  <div class="flex items-start justify-between gap-6">
+                    <div class="text-white/55" data-i18n="visit_note">Note</div>
+                    <div class="text-right" data-i18n="visit_note_val">Appointments recommended.</div>
+                  </div>
+                </div>
+                <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                  <a class="glass rounded-2xl px-5 py-3 text-sm tracking-[0.24em] text-white/80 hover:text-white transition" href="#footer" data-i18n="cta_contact"
+                    >CONTACT</a
+                  >
+                  <a
+                    class="rounded-2xl px-5 py-3 text-sm tracking-[0.24em] hairline text-white/70 hover:text-white transition"
+                    href="https://www.google.com/maps?q=Slezsk%C3%A1%20844%2F23%2C%20120%2000%20Praha%202"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-i18n="cta_open_maps"
+                    >OPEN IN MAPS</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="glass rounded-3xl hairline p-3 sm:p-4">
+                <iframe
+                  title="Amy Studio - Map"
+                  class="w-full h-[420px] sm:h-[520px] map-invert"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Slezsk%C3%A1%20844%2F23%2C%20120%2000%20Praha%202&output=embed"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="section pb-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="glass rounded-3xl hairline p-8 sm:p-10">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-5">
+              <div class="text-xs tracking-[0.28em] text-white/55">AMY STUDIO — BEAUTY &amp; LOUNGE</div>
+              <div class="mt-3 text-2xl font-semibold" data-i18n="footer_title">Premium results. Lounge calm.</div>
+              <p class="mt-4 text-sm text-white/65" data-i18n="footer_desc">
+                Precision nail architecture and facial aesthetics in Prague — designed for modern lives, built for longevity, finished in glow.
+              </p>
+            </div>
+            <div class="md:col-span-3">
+              <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="footer_col_1">STUDIO</div>
+              <div class="mt-4 space-y-2 text-sm text-white/70">
+                <a class="hover:text-white transition" href="#services" data-i18n="footer_link_services">Services</a>
+                <div class="h-px bg-white/10"></div>
+                <a class="hover:text-white transition" href="#specialists" data-i18n="footer_link_team">Specialists</a>
+                <div class="h-px bg-white/10"></div>
+                <a class="hover:text-white transition" href="#visit" data-i18n="footer_link_visit">Visit</a>
+              </div>
+            </div>
+            <div class="md:col-span-4">
+              <div class="text-xs tracking-[0.28em] text-white/55" data-i18n="footer_col_2">DETAILS</div>
+              <div class="mt-4 text-sm text-white/70 space-y-2">
+                <div>Vinohrady · Prague</div>
+                <div>Slezská 844/23, 120 00 Praha 2</div>
+                <div class="text-white/55" data-i18n="footer_note">For bookings: message or call via your preferred channel.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 h-px bg-white/10"></div>
+          <div class="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="text-xs tracking-[0.28em] text-white/45">© <span id="year"></span> AMY STUDIO</div>
+            <div class="text-xs tracking-[0.28em] text-white/45">WEBGL LOUNGE GLOW ENGINE · r128</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // =====================
+        // i18n dictionary (EN/CZ/RU)
+        // =====================
+        const dict = {
+          en: {
+            hero_tag: "PREMIUM NAIL ARCHITECTURE · FACIAL AESTHETICS",
+            hero_title_1: "Liquid Nacre",
+            hero_title_2: "Beauty, engineered.",
+            hero_desc:
+              "In the heart of Vinohrady, Amy Studio merges precision nail architecture with advanced facial aesthetics — a calm lounge where technique becomes glow.",
+            cta_services: "EXPLORE SERVICES",
+            cta_visit: "VISIT SLEZSKÁ 844/23",
+            hero_card_label: "TODAY'S SIGNATURE",
+            hero_card_a_title: "Architected Nails",
+            hero_card_a_desc: "Balance, structure, longevity — sculpted to your hands.",
+            hero_card_b_title: "Facial Aesthetics",
+            hero_card_b_desc: "Advanced skincare rituals with clinical calm.",
+            hero_card_c_title: "Lounge Atmosphere",
+            hero_card_c_desc: "Music, light, and texture — your quiet Prague glow.",
+            hero_stat_1_label: "LOCATION",
+            hero_stat_2_label: "FOCUS",
+            hero_stat_2_value: "Precision + Calm",
+            hero_stat_2_sub: "Luxury results, unhurried.",
+            scroll_hint_label: "SCROLL TO ENTER",
+            scroll_hint_desc: "Watch the nacre knot breathe — then fracture into a 45° matrix.",
+            scroll_hint_a: "DAMPED MOUSE FLOW",
+            scroll_hint_b: "CINEMATIC SCRUB",
+            pillar_1_title: "Design-led technique",
+            pillar_1_desc: "Every service is treated like architecture: planning, structure, finish.",
+            pillar_2_title: "Clinic-grade calm",
+            pillar_2_desc: "Advanced skincare with a lounge mentality — slow, clean, precise.",
+            pillar_3_title: "Prague glow",
+            pillar_3_desc: "A refined Vinohrady space made for restoration and style.",
+            services_label: "SERVICES",
+            services_title: "Kinetic Bento Flow",
+            services_sub:
+              "The lounge shifts into a diagonal data matrix — wireframe knot, rose vectors, and moving service modules.",
+            svc_1_kicker: "BESPOKE",
+            svc_1_title: "Nail Architecture",
+            svc_1_desc:
+              "Structured shaping, reinforcement, and high-gloss finishes that last. Designed to complement your hands — not overpower them. Expect immaculate cuticle work and a mirror-pearl topcoat glow.",
+            svc_2_kicker: "ADVANCED",
+            svc_2_title: "Skincare & Facials",
+            svc_2_desc:
+              "Deep cleansing, barrier support, hydration strategy, and sculpting massage — selected to your skin, season, and goals. Aesthetic results with a quiet lounge cadence.",
+            svc_3_kicker: "LOUNGE",
+            svc_3_title: "Lash & Brow",
+            svc_3_desc:
+              "Shape, lift, tint, and frame. Subtle, clean, and tailored — enhancing your natural lines with studio-level precision.",
+            svc_4_kicker: "SIGNATURE",
+            svc_4_title: "Consultation & Ritual",
+            svc_4_desc:
+              "A streamlined intake that respects your time. We map your ideal finish, set a maintenance rhythm, and design a look that belongs to you — not trends.",
+            team_label: "SPECIALISTS",
+            team_title: "Calm hands. Sharp technique.",
+            team_sub: "The studio runs on repeatable systems: architecture, skin science, and restorative lounge pacing.",
+            profile_amy_role: "Nail Architect · Finish Engineer",
+            profile_amy_desc:
+              "Amy focuses on balance: apex placement, refined structure, and a high-gloss finish that reads as luxury in daylight and nightlife. Her philosophy is simple — build nails like design objects, then make them feel effortless.",
+            profile_elena_role: "Facial Specialist · Barrier & Glow",
+            profile_elena_desc:
+              "Elena designs facials like a calm protocol: cleanse, refine, strengthen, and illuminate. She adapts every step to sensitivity, hydration needs, and seasonal city stress.",
+            profile_kat_role: "Lash & Brow · Line & Frame",
+            profile_kat_desc:
+              "Katerina focuses on clean geometry: gentle lifts, modern shaping, and subtle tint harmony so your face reads composed without heavy makeup.",
+            visit_label: "VISIT",
+            visit_title: "Slezská 844/23",
+            visit_desc:
+              "A dark, calm lounge in Vinohrady — designed for high-precision beauty. Arrive a few minutes early to settle, choose your finish, and let the city drop away.",
+            visit_addr: "Address",
+            visit_vibe: "Vibe",
+            visit_vibe_val: "Lux, quiet, clinical-clean.",
+            visit_note: "Note",
+            visit_note_val: "Appointments recommended.",
+            cta_contact: "CONTACT",
+            cta_open_maps: "OPEN IN MAPS",
+            footer_title: "Premium results. Lounge calm.",
+            footer_desc: "Precision nail architecture and facial aesthetics in Prague — designed for modern lives, built for longevity, finished in glow.",
+            footer_col_1: "STUDIO",
+            footer_link_services: "Services",
+            footer_link_team: "Specialists",
+            footer_link_visit: "Visit",
+            footer_col_2: "DETAILS",
+            footer_note: "For bookings: message or call via your preferred channel."
+          },
+          cz: {
+            hero_tag: "PRÉMIOVÁ NEHTOVÁ ARCHITEKTURA · OBLIČEJOVÁ ESTETIKA",
+            hero_title_1: "Tekutá perleť",
+            hero_title_2: "Krása, navržená precizně.",
+            hero_desc:
+              "V srdci Vinohrad spojuje Amy Studio precizní nehtovou architekturu s pokročilou estetikou pleti — klidný lounge, kde se technika mění v zář.",
+            cta_services: "PROZKOUMAT SLUŽBY",
+            cta_visit: "NAVŠTIVTE SLEZSKOU 844/23",
+            hero_card_label: "DNEŠNÍ SIGNATURE",
+            hero_card_a_title: "Architektonické nehty",
+            hero_card_a_desc: "Rovnováha, struktura, výdrž — tvarované pro vaše ruce.",
+            hero_card_b_title: "Estetika pleti",
+            hero_card_b_desc: "Pokročilé rituály péče o pleť s klinickým klidem.",
+            hero_card_c_title: "Lounge atmosféra",
+            hero_card_c_desc: "Hudba, světlo a textura — váš tichý pražský glow.",
+            hero_stat_1_label: "LOKALITA",
+            hero_stat_2_label: "ZAMĚŘENÍ",
+            hero_stat_2_value: "Preciznost + Klid",
+            hero_stat_2_sub: "Luxusní výsledek bez spěchu.",
+            scroll_hint_label: "SKROLUJTE DOVNITŘ",
+            scroll_hint_desc: "Sledujte, jak perleťový uzel dýchá — pak se rozpadne do 45° matice.",
+            scroll_hint_a: "TLUMENÝ MOUSE FLOW",
+            scroll_hint_b: "FILMOVÝ SCRUB",
+            pillar_1_title: "Technika vedená designem",
+            pillar_1_desc: "Každou službu bereme jako architekturu: plán, struktura, finish.",
+            pillar_2_title: "Klinický klid",
+            pillar_2_desc: "Pokročilá péče o pleť v lounge rytmu — pomalu, čistě, precizně.",
+            pillar_3_title: "Pražský glow",
+            pillar_3_desc: "Vytříbený prostor na Vinohradech pro obnovu a styl.",
+            services_label: "SLUŽBY",
+            services_title: "Kinetický Bento Flow",
+            services_sub: "Lounge se přepne do diagonální datové matice — wireframe uzel, růžové vektory a pohyb modulů.",
+            svc_1_kicker: "NA MÍRU",
+            svc_1_title: "Nehtová architektura",
+            svc_1_desc:
+              "Tvarování, zpevnění a vysoce lesklé finiše s výdrží. Navrženo tak, aby doplnilo vaše ruce — ne je přebilo. Perfektní kůžička a perleťový lesk.",
+            svc_2_kicker: "POKROČILÉ",
+            svc_2_title: "Péče o pleť & facials",
+            svc_2_desc:
+              "Hloubkové čištění, podpora bariéry, hydratační strategie a modelační masáž — podle pleti, sezóny a cíle. Estetický výsledek v klidném tempu.",
+            svc_3_kicker: "LOUNGE",
+            svc_3_title: "Řasy & obočí",
+            svc_3_desc:
+              "Tvar, lift, tint a rámování. Jemné, čisté, na míru — zvýrazní přirozené linie studiovou precizností.",
+            svc_4_kicker: "SIGNATURE",
+            svc_4_title: "Konzultace & rituál",
+            svc_4_desc:
+              "Efektivní úvod, který respektuje váš čas. Namapujeme ideální finish, nastavíme rytmus péče a navrhneme vzhled, který je váš — ne trend.",
+            team_label: "SPECIALISTÉ",
+            team_title: "Klidné ruce. Ostrá technika.",
+            team_sub: "Studio stojí na systémech: architektura, skin science a obnovující lounge tempo.",
+            profile_amy_role: "Nehtová architektka · Finish engineer",
+            profile_amy_desc:
+              "Amy drží rovnováhu: apex, čistá struktura a vysoký lesk, který působí luxusně ve dne i v noci. Nehty staví jako design objekt — a pak je udělá lehké na nošení.",
+            profile_elena_role: "Facial specialistka · Bariéra & glow",
+            profile_elena_desc:
+              "Elena skládá facial jako klidný protokol: očistit, zjemnit, posílit, rozzářit. Každý krok přizpůsobí citlivosti, hydrataci i městskému stresu.",
+            profile_kat_role: "Řasy & obočí · Linie & rám",
+            profile_kat_desc:
+              "Katerina miluje čistou geometrii: jemné liftingy, moderní tvar a harmonii tónu, aby tvář působila upraveně bez těžkého make-upu.",
+            visit_label: "NÁVŠTĚVA",
+            visit_title: "Slezská 844/23",
+            visit_desc:
+              "Tmavý, klidný lounge na Vinohradech — pro precizní beauty. Přijďte o pár minut dřív, vyberte finish a nechte město zmizet.",
+            visit_addr: "Adresa",
+            visit_vibe: "Atmosféra",
+            visit_vibe_val: "Luxus, ticho, klinická čistota.",
+            visit_note: "Poznámka",
+            visit_note_val: "Doporučujeme rezervaci.",
+            cta_contact: "KONTAKT",
+            cta_open_maps: "OTEVŘÍT MAPY",
+            footer_title: "Prémiový výsledek. Lounge klid.",
+            footer_desc:
+              "Precizní nehtová architektura a estetika pleti v Praze — pro moderní život, s výdrží a finálním glow.",
+            footer_col_1: "STUDIO",
+            footer_link_services: "Služby",
+            footer_link_team: "Specialisté",
+            footer_link_visit: "Návštěva",
+            footer_col_2: "DETAILY",
+            footer_note: "Rezervace: napište nebo zavolejte přes svůj preferovaný kanál."
+          },
+          ru: {
+            hero_tag: "ПРЕМИУМ НЕЙЛ-АРХИТЕКТУРА · ЭСТЕТИКА ЛИЦА",
+            hero_title_1: "Жемчужный флюид",
+            hero_title_2: "Красота, спроектированная.",
+            hero_desc:
+              "В сердце Виноград соединяем точную архитектуру ногтей и продвинутую эстетику лица — спокойный lounge, где техника превращается в сияние.",
+            cta_services: "СМОТРЕТЬ УСЛУГИ",
+            cta_visit: "ПРИЕЗЖАЙТЕ: SLEZSKÁ 844/23",
+            hero_card_label: "СЕГОДНЯШНЯЯ SIGNATURE",
+            hero_card_a_title: "Архитектура ногтей",
+            hero_card_a_desc: "Баланс, структура, стойкость — под вашу руку.",
+            hero_card_b_title: "Эстетика лица",
+            hero_card_b_desc: "Продвинутый уход с клиническим спокойствием.",
+            hero_card_c_title: "Lounge атмосфера",
+            hero_card_c_desc: "Музыка, свет, текстура — ваш тихий пражский glow.",
+            hero_stat_1_label: "ЛОКАЦИЯ",
+            hero_stat_2_label: "ФОКУС",
+            hero_stat_2_value: "Точность + Спокойствие",
+            hero_stat_2_sub: "Люкс-результат без спешки.",
+            scroll_hint_label: "СКРОЛЛ — И ВНУТРЬ",
+            scroll_hint_desc: "Жемчужный узел дышит — затем рассыпается в 45° матрицу.",
+            scroll_hint_a: "ПЛАВНОЕ СЛЕЖЕНИЕ",
+            scroll_hint_b: "КИНО SCRUB",
+            pillar_1_title: "Техника как дизайн",
+            pillar_1_desc: "Каждая услуга — архитектура: план, структура, финиш.",
+            pillar_2_title: "Клиническое спокойствие",
+            pillar_2_desc: "Продвинутый уход в lounge-ритме — медленно, чисто, точно.",
+            pillar_3_title: "Пражский glow",
+            pillar_3_desc: "Винохрады: пространство для восстановления и стиля.",
+            services_label: "УСЛУГИ",
+            services_title: "Kinetic Bento Flow",
+            services_sub: "Lounge превращается в диагональную data-матрицу — wireframe узел, розовые векторы и движение модулей.",
+            svc_1_kicker: "ИЗГОТОВЛЕНИЕ",
+            svc_1_title: "Архитектура ногтей",
+            svc_1_desc:
+              "Структура, укрепление и супер-глянцевый финиш на долго. Дизайн дополняет ваши руки, а не доминирует. Идеальная кутикула и жемчужный блеск.",
+            svc_2_kicker: "ПРОФ",
+            svc_2_title: "Уход и facials",
+            svc_2_desc:
+              "Глубокое очищение, поддержка барьера, гидратация и скульптурный массаж — под вашу кожу и сезон. Результат эстетики в тихом темпе.",
+            svc_3_kicker: "LOUNGE",
+            svc_3_title: "Ресницы и брови",
+            svc_3_desc:
+              "Форма, лифтинг, оттенок. Чисто и индивидуально — усиливаем природные линии студийной точностью.",
+            svc_4_kicker: "SIGNATURE",
+            svc_4_title: "Консультация и ритуал",
+            svc_4_desc:
+              "Короткий бриф без лишнего. Мы фиксируем желаемый финиш, режим ухода и создаём образ, который ваш — не тренд.",
+            team_label: "СПЕЦИАЛИСТЫ",
+            team_title: "Спокойные руки. Точная техника.",
+            team_sub: "Студия держится на системах: архитектура, наука о коже и восстановительный lounge-ритм.",
+            profile_amy_role: "Нейл-архитектор · Инженер финиша",
+            profile_amy_desc:
+              "Amy про баланс: апекс, чистая структура и глянец, который выглядит люкс днём и ночью. Ногти — как дизайн-объект, но носить легко.",
+            profile_elena_role: "Facial-специалист · Барьер и glow",
+            profile_elena_desc:
+              "Elena строит facial как протокол: очистить, выровнять, укрепить, подсветить. Адаптирует под чувствительность и городской стресс.",
+            profile_kat_role: "Ресницы/брови · Линия и рамка",
+            profile_kat_desc:
+              "Katerina любит геометрию: мягкий лифт, современная форма и гармония оттенка — лицо выглядит собранным без тяжёлого макияжа.",
+            visit_label: "КАК НАС НАЙТИ",
+            visit_title: "Slezská 844/23",
+            visit_desc:
+              "Тёмный, спокойный lounge в Винохрадах — для точной beauty-работы. Приходите чуть раньше, выберите финиш и отпустите город.",
+            visit_addr: "Адрес",
+            visit_vibe: "Атмосфера",
+            visit_vibe_val: "Люкс, тишина, клиническая чистота.",
+            visit_note: "Примечание",
+            visit_note_val: "Лучше по записи.",
+            cta_contact: "КОНТАКТ",
+            cta_open_maps: "ОТКРЫТЬ В КАРТАХ",
+            footer_title: "Премиум-результат. Lounge-спокойствие.",
+            footer_desc:
+              "Архитектура ногтей и эстетика лица в Праге — современно, стойко, с финальным glow.",
+            footer_col_1: "СТУДИЯ",
+            footer_link_services: "Услуги",
+            footer_link_team: "Специалисты",
+            footer_link_visit: "Адрес",
+            footer_col_2: "ДЕТАЛИ",
+            footer_note: "Запись: напишите или позвоните удобным способом."
+          }
+        };
+
+        function setLang(lang) {
+          const pack = dict[lang] || dict.en;
+          document.documentElement.lang = lang;
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            if (pack[key]) el.textContent = pack[key];
+          });
+          document.querySelectorAll(".lang-btn").forEach((b) => {
+            const isActive = b.getAttribute("data-lang-btn") === lang;
+            b.style.boxShadow = isActive ? "0 0 0 1px rgba(255,245,238,.18), 0 0 32px rgba(255,182,193,.12)" : "none";
+            b.style.color = isActive ? "rgba(255,245,238,.92)" : "rgba(255,245,238,.7)";
+          });
+          localStorage.setItem("amy_lang", lang);
+        }
+
+        document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => setLang(btn.getAttribute("data-lang-btn")));
+        });
+        setLang(localStorage.getItem("amy_lang") || "en");
+        document.getElementById("year").textContent = String(new Date().getFullYear());
+
+        // =====================
+        // Bento tilt + blur-to-clear reveal
+        // =====================
+        const tiltCards = Array.from(document.querySelectorAll("[data-tilt]"));
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        tiltCards.forEach((card) => {
+          let raf = 0;
+          let tx = 0,
+            ty = 0;
+          const onMove = (e) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            const rotY = (px - 0.5) * 10;
+            const rotX = -(py - 0.5) * 10;
+            tx = clamp(rotX, -10, 10);
+            ty = clamp(rotY, -10, 10);
+            if (!raf) {
+              raf = requestAnimationFrame(() => {
+                raf = 0;
+                card.style.transform = `perspective(900px) rotateX(${tx}deg) rotateY(${ty}deg) translateZ(0)`;
+              });
+            }
+          };
+          const onLeave = () => {
+            card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0)";
+          };
+          card.addEventListener("mousemove", onMove);
+          card.addEventListener("mouseleave", onLeave);
+        });
+
+        // Reveal blur text once it enters view
+        const blurEls = Array.from(document.querySelectorAll("[data-blur]"));
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              if (!en.isIntersecting) return;
+              en.target.classList.remove("blur-reveal");
+              en.target.style.transition = "filter 1.1s ease, opacity 1.1s ease, transform 1.1s ease";
+              en.target.style.filter = "blur(0px)";
+              en.target.style.opacity = "1";
+              en.target.style.transform = "translateY(0px)";
+              io.unobserve(en.target);
+            });
+          },
+          { threshold: 0.28 }
+        );
+        blurEls.forEach((el) => io.observe(el));
+
+        // =====================
+        // WebGL Lounge Glow Engine (Three.js r128)
+        // =====================
+        const container = document.getElementById("canvas-container");
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x06060a, 0.16);
+
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 4.6);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        container.appendChild(renderer.domElement);
+
+        // Lights (strict spec)
+        const dirLight1 = new THREE.DirectionalLight(0xffffff, 5.0);
+        dirLight1.position.set(6, 6, 6);
+        scene.add(dirLight1);
+
+        const dirLight2 = new THREE.DirectionalLight(0xffb6c1, 3.5);
+        dirLight2.position.set(-6, -2, -4);
+        scene.add(dirLight2);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+
+        // Core mesh (strict)
+        const geometry = new THREE.TorusKnotGeometry(1.2, 0.32, 180, 24, 2, 3);
+        const material = new THREE.MeshStandardMaterial({ color: 0xfff5ee, metalness: 0.9, roughness: 0.03 });
+        const knot = new THREE.Mesh(geometry, material);
+        knot.position.set(0, 0, 0);
+        scene.add(knot);
+
+        // Rose diagonal particles -> Lines
+        const particleCount = 3200; // 2500+
+        const basePositions = new Float32Array(particleCount * 3);
+        const diagVel = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          // spread in a soft cube around origin
+          const r = 3.2;
+          const x = (Math.random() * 2 - 1) * r;
+          const y = (Math.random() * 2 - 1) * r;
+          const z = (Math.random() * 2 - 1) * r;
+          basePositions[i * 3 + 0] = x;
+          basePositions[i * 3 + 1] = y;
+          basePositions[i * 3 + 2] = z;
+          // 45° up-right direction (x+, y+), slight z variance
+          const s = 0.55 + Math.random() * 1.25;
+          diagVel[i * 3 + 0] = s;
+          diagVel[i * 3 + 1] = s;
+          diagVel[i * 3 + 2] = (Math.random() * 2 - 1) * 0.15;
+        }
+
+        const pointsGeom = new THREE.BufferGeometry();
+        pointsGeom.setAttribute("position", new THREE.BufferAttribute(basePositions.slice(0), 3));
+        const pointsMat = new THREE.PointsMaterial({
+          color: 0xffb6c1,
+          size: 0.02,
+          transparent: true,
+          opacity: 0.0,
+          depthWrite: false
+        });
+        const points = new THREE.Points(pointsGeom, pointsMat);
+        scene.add(points);
+
+        // Lines geometry (pairs) for matrix mode
+        const segCount = 1800;
+        const linePositions = new Float32Array(segCount * 2 * 3);
+        const lineGeom = new THREE.BufferGeometry();
+        lineGeom.setAttribute("position", new THREE.BufferAttribute(linePositions, 3));
+        const lineMat = new THREE.LineBasicMaterial({ color: 0xffb6c1, transparent: true, opacity: 0.0 });
+        const lines = new THREE.LineSegments(lineGeom, lineMat);
+        scene.add(lines);
+
+        // Data pulses (DOM layer)
+        const pulseStrings = ["PREMIUM_NAILS", "SKIN_FACIALS", "LOUNGE_GLOW", "AMY_STUDIO_PRAGUE"];
+        const pulses = [];
+        const pulseLayer = document.createElement("div");
+        pulseLayer.className = "section pointer-events-none fixed inset-0 z-[5]";
+        document.body.appendChild(pulseLayer);
+
+        function spawnPulse(text) {
+          const el = document.createElement("div");
+          el.textContent = text;
+          el.className = "absolute left-0 top-0 text-[10px] sm:text-xs tracking-[0.38em] text-white/70";
+          el.style.textShadow = "0 0 18px rgba(255,182,193,.35)";
+          el.style.opacity = "0";
+          pulseLayer.appendChild(el);
+          const startX = Math.random() * window.innerWidth * 0.55;
+          const startY = window.innerHeight * (0.65 + Math.random() * 0.5);
+          const travel = Math.min(window.innerWidth, window.innerHeight) * (0.95 + Math.random() * 0.55);
+          pulses.push({ el, x: startX, y: startY, t: 0, travel, speed: 0.008 + Math.random() * 0.012 });
+        }
+
+        let matrixMode = 0; // 0..1
+        let zoomTarget = 4.6;
+        let zoomCurrent = 4.6;
+        let mouseX = 0,
+          mouseY = 0;
+        let rotTX = 0,
+          rotTY = 0;
+        window.addEventListener("mousemove", (e) => {
+          mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+          mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+        });
+
+        function resize() {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        window.addEventListener("resize", resize);
+
+        // GSAP scroll choreography
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero zoom (cinematic scrub w/ delay feel)
+        gsap.to(
+          { z: 4.6 },
+          {
+            z: 2.25,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: 1.5
+            },
+            onUpdate: function () {
+              zoomTarget = this.targets()[0].z;
+            }
+          }
+        );
+
+        // Services trigger matrix mode + diagonal bento pin fly
+        ScrollTrigger.create({
+          trigger: "#services",
+          start: "top 65%",
+          end: "bottom 30%",
+          onEnter: () => (matrixMode = 1),
+          onEnterBack: () => (matrixMode = 1),
+          onLeave: () => (matrixMode = 0),
+          onLeaveBack: () => (matrixMode = 0)
+        });
+
+        // Pin bento and fly diagonally
+        gsap.to("#bento", {
+          x: "130vw",
+          y: "-130vh",
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#bento-pin",
+            start: "top top",
+            end: "+=1600",
+            scrub: 1.2,
+            pin: true,
+            anticipatePin: 1
+          }
+        });
+
+        // Animation loop
+        let t = 0;
+        function animate() {
+          t += 0.01;
+
+          // Smooth zoom (no sudden drop)
+          zoomCurrent = THREE.MathUtils.lerp(zoomCurrent, zoomTarget, 0.05);
+          camera.position.z = zoomCurrent;
+
+          // Damped mouse tracking for knot rotation
+          rotTX = THREE.MathUtils.lerp(rotTX, mouseY * 0.35, 0.05);
+          rotTY = THREE.MathUtils.lerp(rotTY, mouseX * 0.45, 0.05);
+          knot.rotation.x = rotTX + t * 0.18;
+          knot.rotation.y = rotTY + t * 0.22;
+
+          // Matrix mode
+          material.wireframe = matrixMode === 1;
+          pointsMat.opacity = THREE.MathUtils.lerp(pointsMat.opacity, matrixMode ? 0.55 : 0.0, 0.06);
+          lineMat.opacity = THREE.MathUtils.lerp(lineMat.opacity, matrixMode ? 0.65 : 0.0, 0.06);
+
+          // Update particles
+          const posAttr = pointsGeom.getAttribute("position");
+          const p = posAttr.array;
+          if (matrixMode === 1) {
+            for (let i = 0; i < particleCount; i++) {
+              const ix = i * 3;
+              p[ix + 0] += diagVel[ix + 0] * 0.012;
+              p[ix + 1] += diagVel[ix + 1] * 0.012;
+              p[ix + 2] += diagVel[ix + 2] * 0.012;
+              // wrap
+              if (p[ix + 0] > 5.2 || p[ix + 1] > 5.2) {
+                p[ix + 0] = basePositions[ix + 0] - 4.8;
+                p[ix + 1] = basePositions[ix + 1] - 4.8;
+                p[ix + 2] = basePositions[ix + 2];
+              }
+            }
+            posAttr.needsUpdate = true;
+
+            // lines sample from points
+            const lineAttr = lineGeom.getAttribute("position");
+            const lp = lineAttr.array;
+            for (let s = 0; s < segCount; s++) {
+              const a = ((s * 7) % particleCount) * 3;
+              const b = ((s * 7 + 133) % particleCount) * 3;
+              const j = s * 6;
+              lp[j + 0] = p[a + 0];
+              lp[j + 1] = p[a + 1];
+              lp[j + 2] = p[a + 2];
+              lp[j + 3] = p[a + 0] + 0.22;
+              lp[j + 4] = p[a + 1] + 0.22;
+              lp[j + 5] = p[a + 2] + (p[b + 2] - p[a + 2]) * 0.15;
+            }
+            lineAttr.needsUpdate = true;
+
+            // spawn pulses
+            if (Math.random() < 0.035 && pulses.length < 18) {
+              spawnPulse(pulseStrings[(Math.random() * pulseStrings.length) | 0]);
+            }
+          } else {
+            // re-assembly
+            for (let i = 0; i < particleCount; i++) {
+              const ix = i * 3;
+              p[ix + 0] = THREE.MathUtils.lerp(p[ix + 0], basePositions[ix + 0], 0.04);
+              p[ix + 1] = THREE.MathUtils.lerp(p[ix + 1], basePositions[ix + 1], 0.04);
+              p[ix + 2] = THREE.MathUtils.lerp(p[ix + 2], basePositions[ix + 2], 0.04);
+            }
+            posAttr.needsUpdate = true;
+          }
+
+          // Update pulses DOM
+          for (let i = pulses.length - 1; i >= 0; i--) {
+            const u = pulses[i];
+            u.t += u.speed;
+            const k = u.t;
+            const dx = u.travel * k;
+            const dy = -u.travel * k;
+            const x = u.x + dx;
+            const y = u.y + dy;
+            u.el.style.transform = `translate(${x}px, ${y}px)`;
+            const op = k < 0.15 ? k / 0.15 : k > 0.85 ? (1 - k) / 0.15 : 1;
+            u.el.style.opacity = String(op * (matrixMode ? 0.85 : 0.0));
+            u.el.style.filter = `blur(${(1 - op) * 2}px)`;
+            if (k >= 1) {
+              u.el.remove();
+              pulses.splice(i, 1);
+            }
+          }
+
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      })();
+    </script>
+  </body>
+</html>
